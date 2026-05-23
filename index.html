@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Share Task – HTML Text Formatting – Year 7</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+/* ── hidden radios ── */
+input[type="radio"] { position:absolute; opacity:0; width:0; height:0; pointer-events:none; }
+
+/* ── MCQ answer options ── */
+label.opt {
+  display:block; font-family:'Lato',sans-serif; font-size:14pt;
+  padding:11px 18px; border:2px solid #d0d0d0; border-radius:6px;
+  background:#ffffff; color:#333333; cursor:pointer; margin-bottom:10px;
+  line-height:1.4; user-select:none; -webkit-user-select:none;
+}
+label.opt:hover { background:#e3f2fd; border-color:#007BA6; }
+
+/* ── feedback boxes ── */
+.fb { display:none; font-family:'Lato',sans-serif; font-size:14pt;
+      line-height:1.65; padding:14px 18px; border-radius:6px; margin-top:14px; }
+.fb-ok  { background:#e8f5e9; color:#1b5e20; border:1px solid #81c784; }
+.fb-bad { background:#ffebee; color:#7f0000; border:1px solid #ef9a9a; }
+.reveal-correct { display:none; }
+
+/* ── MCQ CSS engine: correct = c ── */
+#q_a:checked ~ .qbox label.opt,
+#q_b:checked ~ .qbox label.opt,
+#q_c:checked ~ .qbox label.opt,
+#q_d:checked ~ .qbox label.opt { pointer-events:none; cursor:default; }
+
+#q_c:checked ~ .qbox label[for="q_c"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q_c:checked ~ .qbox .fb-ok           { display:block; }
+#q_c:checked ~ .qbox .reveal-correct  { display:block; }
+
+#q_a:checked ~ .qbox label[for="q_a"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q_a:checked ~ .qbox label[for="q_c"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q_a:checked ~ .qbox .fb-bad-a        { display:block; }
+
+#q_b:checked ~ .qbox label[for="q_b"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q_b:checked ~ .qbox label[for="q_c"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q_b:checked ~ .qbox .fb-bad-b        { display:block; }
+
+#q_d:checked ~ .qbox label[for="q_d"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q_d:checked ~ .qbox label[for="q_c"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q_d:checked ~ .qbox .fb-bad-d        { display:block; }
+</style>
+</head>
+
+<body style="margin:0;padding:0;background:#f5f5f5;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;">
+<div style="max-width:900px;margin:0 auto;padding:0 0 60px;">
+
+<!-- ══════════════════════════════════════════
+     HEADER BANNER
+══════════════════════════════════════════ -->
+<div style="background:#007BA6;padding:28px 40px 24px;">
+  <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:rgba(255,255,255,0.72);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">
+    Year 7 Computer Science &nbsp;&middot;&nbsp; HTML
+  </div>
+  <div style="font-family:'Lato',sans-serif;font-size:22pt;font-weight:700;color:#ffffff;margin:0 0 5px;">
+    &#128257; Share Task &mdash; HTML Text Formatting
+  </div>
+  <div style="font-family:'Lato',sans-serif;font-size:13pt;color:rgba(255,255,255,0.88);">
+    Answer the question &nbsp;&middot;&nbsp; Check your answer
+  </div>
+  <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; ~5 minutes</span>
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 1 question</span>
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; Bold, italic, colour &amp; line breaks</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MAIN CONTENT
+══════════════════════════════════════════ -->
+<div style="padding:36px 40px 0;">
+
+  <!-- Task label -->
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">Q</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">The Question</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9733; Exam style</div>
+  </div>
+
+  <!-- Scenario box -->
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:18px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#007BA6;margin-bottom:10px;">Scenario</div>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">
+      A Year 7 student is building their first web page. They write the following HTML inside the <code style="font-family:'Courier New',monospace;background:#f0f0f0;padding:1px 6px;border-radius:3px;">&lt;body&gt;</code> of their page:
+    </p>
+  </div>
+
+  <!-- Code block -->
+  <div style="background:#1e1e2e;border-radius:6px;padding:16px 22px;margin-bottom:18px;overflow-x:auto;">
+    <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.9;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#fab387;">&lt;font</span> <span style="color:#a6e3a1;">color</span>=<span style="color:#cba6f7;">"blue"</span> <span style="color:#a6e3a1;">size</span>=<span style="color:#cba6f7;">"5"</span><span style="color:#fab387;">&gt;</span>
+  <span style="color:#cba6f7;">&lt;strong&gt;</span>Welcome<span style="color:#cba6f7;">&lt;/strong&gt;</span> to my page!<span style="color:#89b4fa;">&lt;br&gt;</span>
+  <span style="color:#a6e3a1;">&lt;em&gt;</span>HTML is <span style="color:#89dceb;">&lt;u&gt;</span>great<span style="color:#89dceb;">&lt;/u&gt;</span>.<span style="color:#a6e3a1;">&lt;/em&gt;</span>
+<span style="color:#fab387;">&lt;/font&gt;</span></code>
+  </div>
+
+  <!-- The question itself -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:4px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:12px;">&#10003; Check your understanding</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:6px;line-height:1.5;">Which option correctly describes what a browser will display when it reads this HTML?</div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:16px;">Think carefully about what each tag and attribute does before choosing your answer.</div>
+
+    <input type="radio" id="q_a" name="q">
+    <input type="radio" id="q_b" name="q">
+    <input type="radio" id="q_c" name="q">
+    <input type="radio" id="q_d" name="q">
+
+    <div class="qbox">
+
+      <!-- Option A -->
+      <label for="q_a" class="opt">
+        <span style="display:inline-block;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;border-radius:4px;padding:1px 9px;margin-right:10px;">A</span>
+        Blue, large text &mdash; <strong style="color:blue;">&ldquo;Welcome&rdquo;</strong> is bold. On the <em>same</em> line: italic underlined &ldquo;HTML is great.&rdquo;
+      </label>
+
+      <!-- Option B -->
+      <label for="q_b" class="opt">
+        <span style="display:inline-block;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;border-radius:4px;padding:1px 9px;margin-right:10px;">B</span>
+        Black, normal-size text &mdash; <strong>&ldquo;Welcome&rdquo;</strong> is bold on one line, then &ldquo;HTML is great.&rdquo; is italic and underlined on the next line
+      </label>
+
+      <!-- Option C — CORRECT -->
+      <label for="q_c" class="opt">
+        <span style="display:inline-block;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;border-radius:4px;padding:1px 9px;margin-right:10px;">C</span>
+        Blue, large text &mdash; <strong style="color:blue;">&ldquo;Welcome&rdquo;</strong> is bold followed by &ldquo; to my page!&rdquo;, then on a new line italic text reading &ldquo;HTML is <u>great</u>.&rdquo; with &ldquo;great&rdquo; underlined
+      </label>
+
+      <!-- Option D -->
+      <label for="q_d" class="opt">
+        <span style="display:inline-block;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;border-radius:4px;padding:1px 9px;margin-right:10px;">D</span>
+        Blue, large text &mdash; <em style="color:blue;">&ldquo;Welcome&rdquo;</em> is italic and underlined, followed on a new line by bold &ldquo;HTML is great.&rdquo;
+      </label>
+
+      <!-- ── CORRECT: C ── -->
+      <div class="fb fb-ok">
+        &#10003; <strong>Correct!</strong> Here is how to read the code step by step:
+        <div class="reveal-correct">
+          <div style="overflow-x:auto;margin-top:12px;">
+            <table style="width:100%;border-collapse:collapse;font-family:'Lato',sans-serif;font-size:13pt;">
+              <thead>
+                <tr>
+                  <th style="background:#007BA6;color:#fff;padding:9px 14px;text-align:left;font-weight:700;border:1px solid #007BA6;">Code</th>
+                  <th style="background:#007BA6;color:#fff;padding:9px 14px;text-align:left;font-weight:700;border:1px solid #007BA6;">What it does</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;">&lt;font color="blue" size="5"&gt;</code></td>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;">Makes <strong>all</strong> text inside blue and size 5 (large)</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;background:#f9f9f9;"><code style="font-family:'Courier New',monospace;">&lt;strong&gt;Welcome&lt;/strong&gt;</code></td>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;background:#f9f9f9;">&ldquo;Welcome&rdquo; is <strong>bold</strong> (and blue, from the font tag)</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;"> to my page!</code></td>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;">Plain text, still blue and large &mdash; sits on the same line after &ldquo;Welcome&rdquo;</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;background:#f9f9f9;"><code style="font-family:'Courier New',monospace;">&lt;br&gt;</code></td>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;background:#f9f9f9;">Line break &mdash; everything after this starts on a <strong>new line</strong></td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;">&lt;em&gt; &hellip; &lt;/em&gt;</code></td>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;">&ldquo;HTML is great.&rdquo; is <em>italic</em></td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;background:#f9f9f9;"><code style="font-family:'Courier New',monospace;">&lt;u&gt;great&lt;/u&gt;</code></td>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;background:#f9f9f9;">The word &ldquo;great&rdquo; is also <u>underlined</u> (nested inside <code style="font-family:'Courier New',monospace;">&lt;em&gt;</code>)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Browser preview -->
+          <div style="margin-top:16px;">
+            <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">What the browser actually shows:</div>
+            <div style="background:#ffffff;border:2px solid #d0d0d0;border-radius:6px;padding:18px 22px;">
+              <span style="font-family:'Lato',sans-serif;color:blue;font-size:20pt;"><strong>Welcome</strong> to my page!<br><em>HTML is <u>great</u>.</em></span>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#1b5e20;">
+              <strong>Three key points to remember:</strong>
+              <ul style="margin:8px 0 0;padding-left:1.4em;line-height:1.8;">
+                <li>The <code style="font-family:'Courier New',monospace;">&lt;font&gt;</code> tag wraps <strong>everything</strong> inside it, so all the text inherits its blue colour and size 5.</li>
+                <li>The <code style="font-family:'Courier New',monospace;">&lt;br&gt;</code> tag creates a line break &mdash; it is self-closing with <strong>no closing tag</strong> needed.</li>
+                <li>Tags can be <strong>nested</strong> &mdash; <code style="font-family:'Courier New',monospace;">&lt;u&gt;</code> sits inside <code style="font-family:'Courier New',monospace;">&lt;em&gt;</code>, so &ldquo;great&rdquo; is <em><u>both italic and underlined</u></em>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── WRONG: A ── -->
+      <div class="fb fb-bad fb-bad-a">
+        &#10007; <strong>Not quite.</strong> You are right that the text is blue and large, and that &ldquo;Welcome&rdquo; is bold &mdash; but look again at the <code style="font-family:'Courier New',monospace;">&lt;br&gt;</code> tag. This is a <strong>line break</strong>, which means everything after it starts on a <strong>new line</strong>. So the italic text &ldquo;HTML is great.&rdquo; should appear <em>below</em> &ldquo;Welcome to my page!&rdquo;, not on the same line.
+      </div>
+
+      <!-- ── WRONG: B ── -->
+      <div class="fb fb-bad fb-bad-b">
+        &#10007; <strong>Not quite.</strong> The text is not black and normal-sized &mdash; remember the <code style="font-family:'Courier New',monospace;">&lt;font color="blue" size="5"&gt;</code> tag wraps around <strong>everything</strong> inside it. This means all the text should be <span style="color:blue;font-weight:700;">blue</span> and large, not the browser default black. The structure of the lines is correct though &mdash; the <code style="font-family:'Courier New',monospace;">&lt;br&gt;</code> does create a new line.
+      </div>
+
+      <!-- ── WRONG: D ── -->
+      <div class="fb fb-bad fb-bad-d">
+        &#10007; <strong>Not quite.</strong> Check which tags affect &ldquo;Welcome&rdquo; and which affect &ldquo;HTML is great.&rdquo; The tag <code style="font-family:'Courier New',monospace;">&lt;strong&gt;</code> makes text <strong>bold</strong>, and it wraps &ldquo;Welcome&rdquo; &mdash; not <code style="font-family:'Courier New',monospace;">&lt;em&gt;</code>. The <code style="font-family:'Courier New',monospace;">&lt;em&gt;</code> and <code style="font-family:'Courier New',monospace;">&lt;u&gt;</code> tags are on the <em>second</em> line wrapping &ldquo;HTML is great.&rdquo;, not &ldquo;Welcome&rdquo;.
+      </div>
+
+    </div>
+  </div><!-- end question card -->
+
+  <!-- ── Closing strip ── -->
+  <div style="border-left:4px solid #00796B;background:#e8f5e9;padding:13px 18px;border-radius:0 6px 6px 0;margin-top:28px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;font-style:italic;color:#00796B;line-height:1.6;margin:0;">
+      Well done for completing the Share Task! Be ready to discuss your answer &mdash; your teacher will go through the solution with the class.
+    </p>
+  </div>
+
+</div><!-- /padding -->
+</div><!-- /max-width -->
+</body>
+</html>
